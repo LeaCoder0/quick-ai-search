@@ -1,0 +1,24 @@
+{
+  "name": "quick-ai-search",
+  "version": "0.2.0",
+  "description": "CLI that queries Google AI Mode (google.com/ai) headlessly and prints the AI answer plus all cited sources.",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "quick-ai-search": "./bin/quick-ai-search"
+  },
+  "scripts": {
+    "start": "node --import tsx/esm src/index.ts",
+    "postinstall": "playwright install chromium"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0",
+    "playwright-extra": "^4.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.0"
+  }
+}

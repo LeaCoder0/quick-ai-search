@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Resolve symlinks so this works after `npm link` or a manual symlink into PATH.
+SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SOURCE" ]; do
+  DIR="$(cd -P "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+PROJECT_DIR="$(cd -P "$(dirname "$SOURCE")/.." >/dev/null 2>&1 && pwd)"
+cd "$PROJECT_DIR" && exec node --import tsx/esm "$PROJECT_DIR/src/index.ts" "$@"
